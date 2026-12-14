@@ -1,8 +1,8 @@
 {
-  "version": "1.0.1",
-  "url": "https://github.com/Teobokki/piknott-celestika/releases/download/v1.0.1/PIKNOTT.CELESTIKA.Setup.1.0.1.exe",
-  "installer_url": "https://github.com/Teobokki/piknott-celestika/releases/download/v1.0.1/PIKNOTT.CELESTIKA.Setup.1.0.1.exe",
-  "full_url": "https://github.com/Teobokki/piknott-celestika/releases/download/v1.0.1/PIKNOTT.CELESTIKA.1.0.1.Windows.x64.zip",
-  "portable_url": "https://github.com/Teobokki/piknott-celestika/releases/download/v1.0.1/PIKNOTT.CELESTIKA.Portable.exe",
-  "notes": "Mouse-friendly update: on-screen MENU, MAP, TEAM and DOK buttons (middle-click frees the cursor), plus clickable Close buttons on the map, CELESTIKA DOK and Team screens."
+  "version": "1.0.2",
+  "url": "https://github.com/Teobokki/piknott-celestika/releases/download/v1.0.2/PIKNOTT.CELESTIKA.Setup.1.0.2.exe",
+  "installer_url": "https://github.com/Teobokki/piknott-celestika/releases/download/v1.0.2/PIKNOTT.CELESTIKA.Setup.1.0.2.exe",
+  "portable_url": "https://github.com/Teobokki/piknott-celestika/releases/download/v1.0.2/PIKNOTT.CELESTIKA.Portable.exe",
+  "notes": "E now opens the pause menu (press E again to resume). Esc no longer pauses: it is reserved for the HYPERION DIGITAL EX in-game overlay and still closes menus, phone and other windows. Camp rest moved from E to F (it was the only other E use). Gamepad Start also opens the pause menu. Controls and on-screen hints updated.",
+  "released": "2026-12-14"
 }
