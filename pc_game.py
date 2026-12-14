@@ -200,7 +200,7 @@ class Game:
             a.accept(str(i + 1), self.pick_ball, [i])
         a.accept("g", self.throw_own); a.accept("c", self.toggle_crouch); a.accept("control", self.toggle_crouch)
         a.accept("m", self.toggle_map); a.accept("p", self.toggle_dok); a.accept("tab", self.toggle_party)
-        a.accept("e", self.interact); a.accept("escape", self.on_escape)
+        a.accept("f", self.interact); a.accept("e", self.on_pause_key); a.accept("escape", self.on_escape)   # E = pause menu, F = interact; Esc only closes overlays (reserved for the store overlay)
         a.accept("mouse2", self.toggle_cursor)
         self.crouch = False
         self.pad = None
@@ -212,7 +212,7 @@ class Game:
                 a.accept("pad-face_a", self._key, ["space", True]); a.accept("pad-face_a-up", self._key, ["space", False])
                 a.accept("pad-face_x", self.throw_own); a.accept("pad-face_b", self.toggle_crouch)
                 a.accept("pad-rshoulder", self.on_click); a.accept("pad-lshoulder", self.cycle_ball, [1])
-                a.accept("pad-start", self.on_escape); a.accept("pad-back", self.toggle_map)
+                a.accept("pad-start", self.on_start); a.accept("pad-back", self.toggle_map)
         except Exception:
             self.pad = None
 
@@ -284,6 +284,16 @@ class Game:
         U.button(o, label, pos, self.close_overlay, w=0.16, h=0.045, col=(0.9, 0.3, 0.25, 1), scale=0.04)
 
     def on_escape(self):
+        if self.overlay:
+            self.close_overlay()
+
+    def on_pause_key(self):
+        """E opens the pause menu (and closes it again from the pause screen)."""
+        if self.mode == "explore" and not self.overlay:
+            self.app.show_pause()
+
+    def on_start(self):
+        """Gamepad Start: close an overlay, else open the pause menu."""
         if self.overlay:
             self.close_overlay()
         elif self.mode == "explore":
@@ -554,7 +564,7 @@ class Game:
             return
         if not any(m.hp > 0 for m in self.party):
             wd.state = "flee"; wd.t = 3
-            self.toast("Your PIKNOTT are too tired to battle! Rest at camp (E at the fire).")
+            self.toast("Your PIKNOTT are too tired to battle! Rest at camp (F at the fire).")
             return
         import pc_battle
         self.mode = "battle"; self.aiming = False; self.crosshair.hide()
@@ -731,7 +741,7 @@ class Game:
         # mouse-clickable HUD buttons (left of the minimap)
         bx = self.mm_center[0] - S - 0.25
         self.hud_btns = []
-        for i, (lbl, cmd, col) in enumerate((("MENU (Esc)", self.hud_menu, (0.9, 0.3, 0.25, 1)),
+        for i, (lbl, cmd, col) in enumerate((("MENU (E)", self.hud_menu, (0.9, 0.3, 0.25, 1)),
                                              ("MAP (M)", self.toggle_map, (0.3, 0.62, 1, 1)),
                                              ("TEAM (Tab)", self.toggle_party, (0.35, 0.8, 0.4, 1)),
                                              ("DOK (P)", self.toggle_dok, (0.62, 0.4, 0.95, 1)))):
@@ -750,7 +760,7 @@ class Game:
             self.ball_frames.append((f, t))
         self.potion_lbl = U.text(self.hud, "", (ar - 0.05, -0.80), 0.04, (1, 0.8, 0.95, 1), TextNode.A_right)
         self.help_lbl = U.text(self.hud, "WASD move  Shift run  Space jump  C crouch  RMB aim  LMB throw  1-3/wheel ball  G send PIKNOTT (battle)  "
-                                         "Tab team  P CELESTIKA DOK  M map  E rest at camp  Esc menu", (-ar + 0.04, -0.975), 0.031, (0.92, 0.92, 0.95, 1), TextNode.A_left)
+                                         "Tab team  P CELESTIKA DOK  M map  F rest at camp  E menu", (-ar + 0.04, -0.975), 0.031, (0.92, 0.92, 0.95, 1), TextNode.A_left)
         self.toast_lbl = U.text(self.hud, "", (0, 0.62), 0.055, (1, 1, 1, 1))
         self.status_lbl = U.text(self.hud, "", (0, -0.72), 0.045, (0.7, 1.0, 0.7, 1))
         self.crosshair = U.text(self.hud, "+", (0, -0.03), 0.12, (1, 1, 1, 1)); self.crosshair.hide()
@@ -798,7 +808,7 @@ class Game:
         self.toast_lbl.setText("\n".join(m[0] for m in self.msgs[-2:]))
         zone = self.region.zone(self.x, self.y)
         if math.hypot(self.x - W.CAMP[0], self.y - W.CAMP[1]) < 14:
-            zone = "Camp  (E: rest)" if math.hypot(self.x - W.CAMP[0], self.y - W.CAMP[1]) < 6 else "Celestika Camp"
+            zone = "Camp  (F: rest)" if math.hypot(self.x - W.CAMP[0], self.y - W.CAMP[1]) < 6 else "Celestika Camp"
         self.zone_lbl.setText(zone)
         st = ""
         if self.mode == "explore":
